@@ -1,0 +1,80 @@
+{
+  "name": "tango-php-formatter",
+  "displayName": "Tango PHP Formatter",
+  "description": "Elegant, opinionated, and robust PHP formatting for VS Code. Dance through your code with style.",
+  "icon": "images/icon.png",
+  "version": "1.0.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SarkarMrinal/tango-php-formatter"
+  },
+  "publisher": "SarkarMrinal",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Formatters"
+  ],
+  "activationEvents": [
+    "onLanguage:php"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "php",
+        "extensions": [
+          ".php"
+        ],
+        "aliases": [
+          "PHP"
+        ]
+      }
+    ],
+    "configuration": {
+      "title": "Tango PHP Formatter",
+      "properties": {
+        "tango-php-formatter.printWidth": {
+          "type": "integer",
+          "default": 100,
+          "description": "Specify the line length that the printer will wrap on."
+        },
+        "tango-php-formatter.tabWidth": {
+          "type": "integer",
+          "default": 4,
+          "description": "Specify the number of spaces per indentation-level."
+        },
+        "tango-php-formatter.useTabs": {
+          "type": "boolean",
+          "default": false,
+          "description": "Indent lines with tabs instead of spaces."
+        },
+        "tango-php-formatter.singleQuote": {
+          "type": "boolean",
+          "default": true,
+          "description": "Use single quotes instead of double quotes."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "tsc -b",
+    "watch": "tsc -b -w",
+    "package": "esbuild ./src/extension.ts --bundle --minify --outfile=dist/extension.js --external:vscode --format=cjs --platform=node",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^18.x",
+    "@types/vscode": "^1.80.0",
+    "@typescript-eslint/eslint-plugin": "^6.x",
+    "@typescript-eslint/parser": "^6.x",
+    "esbuild": "^0.19.x",
+    "eslint": "^8.x",
+    "typescript": "^5.x"
+  },
+  "dependencies": {
+    "@prettier/plugin-php": "^0.19.2",
+    "prettier": "^2.8.8"
+  }
+}
