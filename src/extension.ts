@@ -27,11 +27,18 @@ export function activate(context: vscode.ExtensionContext) {
                     singleQuote,
                 });
 
+                const finalFormatted = formatted.replace(
+                    /Route::(get|post|put|delete|patch|options)\(\s*(['"])([^'"]+)\2\s*,\s*\[\s*([a-zA-Z0-9_\\\:]+)\s*,\s*(['"])([^'"]+)\5\s*,?\s*\]\s*\);/g,
+                    (match: string, method: string, q1: string, uri: string, controller: string, q2: string, action: string) => {
+                        return `Route::${method}(${q1}${uri}${q1}, [${controller}, ${q2}${action}${q2}]);`;
+                    }
+                );
+
                 const lastLineId = document.lineCount - 1;
                 const lastLine = document.lineAt(lastLineId);
                 const range = new vscode.Range(0, 0, lastLineId, lastLine.text.length);
 
-                return [vscode.TextEdit.replace(range, formatted)];
+                return [vscode.TextEdit.replace(range, finalFormatted)];
             } catch (error: any) {
                 console.error('Tango Formatting failed:', error);
                 vscode.window.showErrorMessage('Tango PHP Formatter Error: ' + (error.message || error));
